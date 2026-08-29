@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Manajemen Tugas & Catatan</title>
+  <!-- External stylesheet -->
+  <link rel="stylesheet" href="style.css">
+    <!-- Import modern fonts: Poppins for body text and Montserrat for headings -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Dashboard Page -->
+  <div id="dashboard" class="page active">
+    <div class="header">DASHBOARD</div>
+    <div class="content">
+      <!-- Decorative banner image for dashboard -->
+      <img src="assets/tasks.png" alt="Dashboard Illustration" class="page-banner">
+      <button id="toManajemen" class="menu-btn">Management Tugas</button>
+      <button id="toCatatan" class="menu-btn">Catatan Pembelajaran</button>
+      <!-- Upcoming tasks queue -->
+      <div id="queueTasks" class="queue" style="display:none;">
+        <div class="queue-title">Tugas mendekati deadline:</div>
+        <div id="queueList" class="queue-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Management Tugas Menu -->
+  <div id="manajemenMenu" class="page">
+    <div class="header">Management Tugas</div>
+    <div class="content">
+      <!-- Decorative banner image for management menu -->
+      <img src="assets/tasks.png" alt="Management Illustration" class="page-banner">
+      <button id="toInputTugas" class="menu-btn">Input Tugas</button>
+      <button id="toStatusTugas" class="menu-btn">Status Tugas</button>
+      <button id="toDeadlineTugas" class="menu-btn">Deadline Tugas</button>
+      <button class="back-btn" data-back="dashboard">Back</button>
+    </div>
+  </div>
+
+  <!-- Input Tugas Page -->
+  <div id="inputTugasPage" class="page">
+    <div class="header">Input Tugas</div>
+    <div class="content">
+      <!-- Decorative banner image for input tugas -->
+      <img src="assets/tasks.png" alt="Input Tugas Illustration" class="page-banner">
+      <div id="taskAlert" class="alert" style="display:none;"></div>
+      <div class="input-group">
+        <label class="input-label" for="taskName">Nama Tugas</label>
+        <input class="input-field" type="text" id="taskName" placeholder="Masukkan Nama Tugas" />
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="taskDesc">Deskripsi Tugas</label>
+        <textarea class="textarea-field" id="taskDesc" placeholder="Masukkan Deskripsi Tugas"></textarea>
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="taskDeadline">Deadline (YYYY-MM-DD)</label>
+        <input class="input-field" type="date" id="taskDeadline" placeholder="YYYY-MM-DD" />
+      </div>
+      <button id="submitTask" class="action-btn">Submit</button>
+      <button class="back-btn" data-back="manajemenMenu">Back</button>
+    </div>
+  </div>
+
+  <!-- Status Tugas Page -->
+  <div id="statusTugasPage" class="page">
+    <div class="header">Status Tugas</div>
+    <div class="content">
+      <!-- Decorative banner image for status tugas -->
+      <img src="assets/status.png" alt="Status Tugas Illustration" class="page-banner">
+      <div id="statusAlert" class="alert" style="display:none;"></div>
+      <table id="statusTable">
+        <thead>
+          <tr><th>No</th><th>Nama</th><th>Deadline</th><th>Status</th><th>Deskripsi</th></tr>
+        </thead>
+        <tbody>
+          <!-- task rows inserted dynamically -->
+        </tbody>
+      </table>
+      <div class="status-container" id="statusButtons" style="display:none;">
+        <button class="status-btn" data-status="Belum dikerjakan">Belum dikerjakan</button>
+        <button class="status-btn" data-status="Sedang dikerjakan">Sedang dikerjakan</button>
+        <button class="status-btn" data-status="Telah dikerjakan">Telah dikerjakan</button>
+      </div>
+      <button class="back-btn" data-back="manajemenMenu">Back</button>
+    </div>
+  </div>
+
+  <!-- Deadline Tugas Page -->
+  <div id="deadlineTugasPage" class="page">
+    <div class="header">Deadline Tugas</div>
+    <div class="content">
+      <!-- Decorative banner image for deadline tugas -->
+      <img src="assets/deadline.png" alt="Deadline Tugas Illustration" class="page-banner">
+      <div id="deadlineAlert" class="alert" style="display:none;"></div>
+      <table id="deadlineTable">
+        <thead>
+          <tr><th>No</th><th>Nama</th><th>Deadline</th></tr>
+        </thead>
+        <tbody>
+          <!-- rows inserted dynamically -->
+        </tbody>
+      </table>
+      <div id="deadlineForm" style="display:none;">
+        <div class="input-group">
+          <label class="input-label" for="newDeadline">Set Waktu Deadline (YYYY-MM-DD)</label>
+          <input class="input-field" type="text" id="newDeadline" placeholder="YYYY-MM-DD" />
+        </div>
+        <button id="updateDeadline" class="action-btn">Update Deadline</button>
+      </div>
+      <button class="back-btn" data-back="manajemenMenu">Back</button>
+    </div>
+  </div>
+
+  <!-- Catatan Menu -->
+  <div id="catatanMenu" class="page" style="background-color:#fff5f5;">
+    <div class="header">Catatan Pembelajaran</div>
+    <div class="content">
+      <!-- Decorative banner image for catatan menu -->
+      <img src="assets/notes.png" alt="Catatan Illustration" class="page-banner">
+      <button id="toInputCatatan" class="menu-btn">Input Catatan</button>
+      <button id="toEditCatatan" class="menu-btn">Edit Catatan</button>
+      <button id="toLihatCatatan" class="menu-btn">Lihat Catatan</button>
+      <button class="back-btn" data-back="dashboard">Back</button>
+    </div>
+  </div>
+
+  <!-- Input Catatan Page -->
+  <div id="inputCatatanPage" class="page" style="background-color:#fff5f5;">
+    <div class="header">Input Catatan</div>
+    <div class="content">
+      <!-- Decorative banner image for input catatan -->
+      <img src="assets/notes.png" alt="Input Catatan Illustration" class="page-banner">
+      <div id="noteAlert" class="alert" style="display:none;"></div>
+      <div class="input-group">
+        <label class="input-label" for="noteTitle">Masukkan Judul</label>
+        <input class="input-field" type="text" id="noteTitle" placeholder="Masukkan Judul" />
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="noteContent">Masukkan Isi</label>
+        <textarea class="textarea-field" id="noteContent" placeholder="Masukkan Isi"></textarea>
+      </div>
+      <button id="saveNote" class="action-btn">Simpan</button>
+      <button class="back-btn" data-back="catatanMenu">Back</button>
+    </div>
+  </div>
+
+  <!-- Edit Catatan Selection Page -->
+  <div id="editCatatanSelectPage" class="page" style="background-color:#fff5f5;">
+    <div class="header">Edit Catatan</div>
+    <div class="content">
+      <!-- Decorative banner image for edit catatan selection -->
+      <img src="assets/notes.png" alt="Edit Catatan Illustration" class="page-banner">
+      <table id="editCatatanTable">
+        <thead>
+          <tr><th>No</th><th>Judul</th></tr>
+        </thead>
+        <tbody>
+          <!-- notes inserted here -->
+        </tbody>
+      </table>
+      <button class="back-btn" data-back="catatanMenu">Back</button>
+    </div>
+  </div>
+
+  <!-- Edit Catatan Form Page -->
+  <div id="editCatatanFormPage" class="page" style="background-color:#fff5f5;">
+    <div class="header">Edit Catatan</div>
+    <div class="content">
+      <!-- Decorative banner image for edit catatan form -->
+      <img src="assets/notes.png" alt="Edit Catatan Form Illustration" class="page-banner">
+      <div class="input-group">
+        <label class="input-label" for="editNoteTitle">Judul</label>
+        <input class="input-field" type="text" id="editNoteTitle" />
+      </div>
+      <div class="input-group">
+        <label class="input-label" for="editNoteContent">Isi</label>
+        <textarea class="textarea-field" id="editNoteContent"></textarea>
+      </div>
+      <button id="updateNote" class="action-btn">Simpan</button>
+      <button class="back-btn" data-back="editCatatanSelectPage">Back</button>
+    </div>
+  </div>
+
+  <!-- Lihat Catatan Page -->
+  <div id="lihatCatatanPage" class="page" style="background-color:#fff5f5;">
+    <div class="header">Lihat Catatan</div>
+    <div class="content">
+      <!-- Decorative banner image for lihat catatan -->
+      <img src="assets/notes.png" alt="Lihat Catatan Illustration" class="page-banner">
+      <table id="lihatCatatanTable">
+        <thead>
+          <tr><th>No</th><th>Judul</th></tr>
+        </thead>
+        <tbody>
+          <!-- notes inserted here -->
+        </tbody>
+      </table>
+      <button class="back-btn" data-back="catatanMenu">Back</button>
+    </div>
+  </div>
+
+  <!-- Lihat Catatan Detail Page -->
+  <div id="noteDetailPage" class="page" style="background-color:#fff5f5;">
+    <div class="header">Detail Catatan</div>
+    <div class="content">
+      <!-- Decorative banner image for detail catatan -->
+      <img src="assets/notes.png" alt="Detail Catatan Illustration" class="page-banner">
+      <h2 id="detailJudul"></h2>
+      <p id="detailIsi" style="white-space: pre-wrap; margin-top: 20px;"></p>
+      <button class="back-btn" data-back="lihatCatatanPage">Back</button>
+    </div>
+  </div>
+
+  <!-- External script -->
+  <script src="script.js"></script>
+</body>
+</html>

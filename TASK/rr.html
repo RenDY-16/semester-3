@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Penjadwalan Proses Menggunakan Stack dan Linked List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 20px;
+            border: 1px solid #ddd;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simulasi Penjadwalan Proses Menggunakan Stack dan Linked List</h1>
+    <p>Berikut adalah contoh kode C++ untuk simulasi penjadwalan proses dengan stack dan linked list:</p>
+    
+    <h2>1. Struktur Data Proses</h2>
+    <pre><code>
+struct Process {
+    int id;          // ID Proses
+    int arrivalTime; // Waktu kedatangan
+    int burstTime;   // Waktu eksekusi
+    int priority;    // Prioritas (opsional)
+    Process* next;   // Pointer ke proses berikutnya dalam Linked List
+};
+    </code></pre>
+
+    <h2>2. Implementasi Linked List untuk Daftar Proses</h2>
+    <pre><code>
+class ProcessQueue {
+public:
+    Process* head;
+    
+    ProcessQueue() : head(nullptr) {}
+
+    void addProcess(int id, int arrivalTime, int burstTime, int priority = 0) {
+        Process* newProcess = new Process{id, arrivalTime, burstTime, priority, nullptr};
+        if (!head) {
+            head = newProcess;
+        } else {
+            Process* temp = head;
+            while (temp->next) {
+                temp = temp->next;
+            }
+            temp->next = newProcess;
+        }
+    }
+
+    Process* removeProcess() {
+        if (!head) return nullptr;
+        Process* temp = head;
+        head = head->next;
+        return temp;
+    }
+};
+    </code></pre>
+
+    <h2>3. Implementasi Stack untuk Menyimpan Proses yang Sedang Berjalan</h2>
+    <pre><code>
+class ProcessStack {
+public:
+    struct StackNode {
+        Process* process;
+        StackNode* next;
+    };
+    
+    StackNode* top;
+
+    ProcessStack() : top(nullptr) {}
+
+    void push(Process* process) {
+        StackNode* newNode = new StackNode{process, top};
+        top = newNode;
+    }
+
+    Process* pop() {
+        if (top == nullptr) return nullptr;
+        StackNode* temp = top;
+        top = top->next;
+        Process* p = temp->process;
+        delete temp;
+        return p;
+    }
+};
+    </code></pre>
+
+    <h2>4. Menjadwalkan Proses</h2>
+    <pre><code>
+void scheduleProcesses(ProcessQueue& queue, ProcessStack& stack) {
+    while (queue.head) {
+        // Ambil proses pertama yang tersedia
+        Process* currentProcess = queue.removeProcess();
+        std::cout << "Processing: " << currentProcess->id << " with burst time " << currentProcess->burstTime << std::endl;
+
+        // Proses yang sudah selesai
+        stack.push(currentProcess);
+        std::this_thread::sleep_for(std::chrono::seconds(currentProcess->burstTime)); // Simulasi eksekusi
+
+        // Setelah proses selesai, keluarkan dari stack
+        Process* completedProcess = stack.pop();
+        std::cout << "Completed: " << completedProcess->id << std::endl;
+        delete completedProcess;
+    }
+}
+    </code></pre>
+
+    <h2>5. Fungsi Main untuk Mengatur Proses</h2>
+    <pre><code>
+int main() {
+    ProcessQueue queue;
+    ProcessStack stack;
+    
+    // Menambahkan beberapa proses ke dalam queue
+    queue.addProcess(1, 0, 4);
+    queue.addProcess(2, 1, 3);
+    queue.addProcess(3, 2, 2);
+    
+    // Menjadwalkan proses
+    scheduleProcesses(queue, stack);
+    
+    return 0;
+}
+    </code></pre>
+
+</body>
+</html>

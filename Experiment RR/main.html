@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Asisten Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Sistem Asisten Mahasiswa</h1>
+        
+        <div class="tabs">
+            <button class="tab-button" onclick="showTab('tugas')">Tugas dan Pengingat</button>
+            <button class="tab-button" onclick="showTab('jadwal')">Jadwal Kuliah</button>
+            <button class="tab-button" onclick="showTab('catatan')">Catatan dan Agenda</button>
+        </div>
+
+        <div id="tugas" class="tab-content">
+            <h2>Daftar Tugas dan Pengingat</h2>
+            <input type="text" id="tugasInput" placeholder="Masukkan tugas atau pengingat">
+            <button onclick="tambahTugas()">Tambah Tugas</button>
+            <ul id="tugasList"></ul>
+        </div>
+
+        <div id="jadwal" class="tab-content" style="display:none;">
+            <h2>Jadwal Kuliah</h2>
+            <input type="text" id="jadwalInput" placeholder="Masukkan jadwal kuliah">
+            <button onclick="tambahJadwal()">Tambah Jadwal</button>
+            <ul id="jadwalList"></ul>
+        </div>
+
+        <div id="catatan" class="tab-content" style="display:none;">
+            <h2>Catatan dan Agenda</h2>
+            <textarea id="catatanInput" placeholder="Tuliskan catatan atau agenda"></textarea>
+            <button onclick="tambahCatatan()">Tambah Catatan</button>
+            <div id="catatanList"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

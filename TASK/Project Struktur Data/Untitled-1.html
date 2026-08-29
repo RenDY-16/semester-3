@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Pembelajaran</title>
+    <link rel="stylesheet" href="Untitled-1.css">
+</head>
+<body>
+    <!-- Dashboard -->
+    <div id="dashboard">
+        <h1>Dashboard</h1>
+        <button onclick="navigateTo('catatan-pembelajaran')">Catatan Pembelajaran</button>
+        <button onclick="navigateTo('management-tugas')">Manajemen Tugas</button>
+    </div>
+
+    <!-- Catatan Pembelajaran -->
+    <div id="catatan-pembelajaran" class="hidden">
+        <h1>Catatan Pembelajaran</h1>
+        <form id="catatanForm">
+            <input type="text" id="judul" placeholder="Masukkan Judul Catatan" required><br><br>
+            <textarea id="isi" placeholder="Masukkan Isi Catatan" required></textarea><br><br>
+            <button type="submit">Simpan Catatan</button>
+        </form>
+        <button onclick="tampilkanCatatan()">Tampilkan Catatan</button>
+        <button onclick="backToDashboard()">Kembali ke Dashboard</button>
+    </div>
+
+    <!-- Manajemen Tugas -->
+    <div id="management-tugas" class="hidden">
+        <h1>Manajemen Tugas</h1>
+        <button onclick="navigateTo('input-tugas')">Input Tugas Baru</button>
+        <button onclick="navigateTo('status-tugas')">Set Status Tugas</button>
+        <button onclick="navigateTo('deadline-tugas')">Atur Deadline Tugas</button>
+        <button onclick="backToDashboard()">Kembali ke Dashboard</button>
+    </div>
+
+    <!-- Input Tugas -->
+    <div id="input-tugas" class="hidden">
+        <h1>Input Tugas Baru</h1>
+        <form id="tugasForm">
+            <input type="text" id="tugasNama" placeholder="Masukkan Nama Tugas" required><br><br>
+            <textarea id="tugasDeskripsi" placeholder="Masukkan Deskripsi Tugas" required></textarea><br><br>
+            <input type="date" id="tugasDeadline" required><br><br>
+            <button type="submit">Simpan Tugas</button>
+        </form>
+        <button onclick="backToManagementTugas()">Kembali</button>
+    </div>
+
+    <!-- Status Tugas -->
+    <div id="status-tugas" class="hidden">
+        <h1>Set Status Tugas</h1>
+        <input type="text" id="statusTugas" placeholder="Masukkan Status Tugas" required><br><br>
+        <button onclick="setStatusTugas()">Set Status</button>
+        <button onclick="backToManagementTugas()">Kembali</button>
+    </div>
+
+    <!-- Deadline Tugas -->
+    <div id="deadline-tugas" class="hidden">
+        <h1>Atur Deadline Tugas</h1>
+        <input type="date" id="deadlineTugas" required><br><br>
+        <button onclick="setDeadlineTugas()">Atur Deadline</button>
+        <button onclick="backToManagementTugas()">Kembali</button>
+    </div>
+
+    <script src="Untitled-1.js"></script>
+</body>
+</html>
